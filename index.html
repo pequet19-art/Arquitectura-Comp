@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Arquitectura de Computadoras</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+      color:#222;
+      scroll-behavior:smooth;
+    }
+
+    header{
+      background:#a10d63;
+      color:white;
+      text-align:center;
+      padding:40px;
+    }
+
+    header h1{
+      font-size:42px;
+      margin-bottom:10px;
+    }
+
+    nav{
+      background:white;
+      position:sticky;
+      top:0;
+      padding:15px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+      z-index:100;
+    }
+
+    nav ul{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+      list-style:none;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#a10d63;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#ff4da6;
+    }
+
+    section{
+      padding:50px 10%;
+    }
+
+    h2{
+      color:#a10d63;
+      margin-bottom:20px;
+      font-size:32px;
+    }
+
+    .card{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    ul{
+      margin-left:20px;
+      margin-top:10px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:white;
+      margin-top:20px;
+    }
+
+    table th{
+      background:#a10d63;
+      color:white;
+      padding:12px;
+    }
+
+    table td{
+      padding:12px;
+      border:1px solid #ccc;
+    }
+
+    footer{
+      background:#a10d63;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Arquitectura de Computadoras</h1>
+
+    <p>Proyecto final</p>
+
+    <br>
+
+    <h3>Instituto Tecnológico de Saltillo</h3>
+
+    <br>
+
+    <h2 style="color:white;">CIELO AMY TOVAR CERDA</h2>
+
+  </header>
+
+  <nav>
+
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#temario">Temario</a></li>
+      <li><a href="#practicas">Prácticas</a></li>
+      <li><a href="#procesadores">Procesadores</a></li>
+      <li><a href="#memorias">Memorias</a></li>
+      <li><a href="#gamas">Gamas</a></li>
+      <li><a href="#cotizaciones">Cotizaciones</a></li>
+    </ul>
+
+  </nav>
+
+  <section id="inicio">
+
+    <h2>Bienvenido</h2>
+
+    <div class="card">
+
+      <p>
+        Esta página web contiene el contenido visto durante el curso de Arquitectura de Computadoras,
+        incluyendo prácticas, investigaciones, procesadores, memorias, gamas de equipo y cotizaciones.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section id="temario">
+
+    <h2>Temario</h2>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Unidad 1: Arquitecturas de cómputo</h3>
+
+        <ul>
+
+        <li><strong>1.1 Modelos de arquitecturas de cómputo</strong></li>
+
+        <ul>
+          <li>1.1.1 Clásicas</li>
+          <li>1.1.2 Segmentadas</li>
+          <li>1.1.3 De multiprocesamiento</li>
+        </ul>
+
+        <br>
+
+        <li><strong>1.2 Análisis de los componentes</strong></li>
+
+        <ul>
+
+          <li><strong>1.2.1 CPU</strong></li>
+
+          <ul>
+            <li>1.2.1.1 Arquitecturas</li>
+            <li>1.2.1.2 Tipos</li>
+            <li>1.2.1.3 Características</li>
+            <li>1.2.1.4 Funcionamiento (ALU, unidad de control, registros y buses internos)</li>
+          </ul>
+
+          <br>
+
+          <li><strong>1.2.2 Memoria</strong></li>
+
+          <ul>
+            <li>1.2.2.1 Conceptos básicos del manejo de la memoria</li>
+            <li>1.2.2.2 Memoria principal semiconductora</li>
+            <li>1.2.2.3 Memoria caché</li>
+          </ul>
+
+          <br>
+
+          <li><strong>1.2.3 Manejo de entrada/salida</strong></li>
+
+          <ul>
+            <li>1.2.3.1 Módulos de entrada/salida</li>
+            <li>1.2.3.2 Entrada/salida programada</li>
+            <li>1.2.3.3 Entrada/salida mediante interrupciones</li>
+            <li>1.2.3.4 Acceso directo a memoria</li>
+            <li>1.2.3.5 Canales y procesadores de entrada/salida</li>
+          </ul>
+
+          <br>
+
+          <li><strong>1.2.4 Buses</strong></li>
+
+          <ul>
+            <li>1.2.4.1 Tipos de buses</li>
+            <li>1.2.4.2 Estructura de los buses</li>
+            <li>1.2.4.3 Jerarquías de buses</li>
+          </ul>
+
+          <br>
+
+          <li><strong>1.2.5 Interrupciones</strong></li>
+
+        </ul>
+
+      </ul>
+
+    </div>
+
+      <div class="card">
+
+        <h3>Unidad 2: Estructura y funcionamiento de la CPU</h3>
+
+        <ul>
+
+        <li>2.1 Organización del procesador</li>
+
+        <br>
+
+        <li><strong>2.2 Estructura de registros</strong></li>
+
+        <ul>
+          <li>2.2.1 Registros visibles para el usuario</li>
+          <li>2.2.2 Registros de control y de estados</li>
+          <li>2.2.3 Ejemplos de organización de registros de CPU reales</li>
+        </ul>
+
+        <br>
+
+        <li><strong>2.3 El ciclo de instrucción</strong></li>
+
+        <ul>
+          <li>2.3.1 Ciclo Fetch-Decode-Execute</li>
+          <li>2.3.2 Segmentación de instrucciones</li>
+          <li>2.3.3 Conjunto de instrucciones: características y funciones</li>
+          <li>2.3.4 Modos de direccionamiento y formatos</li>
+        </ul>
+
+      </ul>
+
+    </div>
+
+      <div class="card">
+
+        <h3>Unidad 3: Selección de componentes</h3>
+
+       <ul>
+        <li>3.1 Chip Set</li>
+        <li>3.2 Aplicaciones</li>
+        <li>3.3 Ambientes de servicio</li>
+      </ul>
+
+    </div>
+
+      <div class="card">
+
+        <h3>Unidad 4: Procesamiento paralelo</h3>
+
+        <ul>
+          <li>4.1 Procesamiento paralelo</li>
+          <li>4.2 Multinúcleo</li>
+          <li>4.3 Procesamiento simultáneo</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="practicas">
+
+    <h2>Prácticas Realizadas</h2>
+
+    <div class="grid">
+      <div class="card">
+
+        <h3>Práctica 1 - Componentes principales</h3>
+
+        <p>
+          Consistio en conocer los principales componentes de una computadora y su función. Se estudiaron la tarjeta madre, el CPU, la memoria RAM, el disco duro y el SSD, comprendiendo cómo trabajan juntos para procesar información, almacenar datos y mejorar el rendimiento del equipo.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Práctica 2 - Procesadores</h3>
+
+        <p>
+          Se analizaron diferentes procesadores Intel Celeron, Xeon y Dual-Core,
+          identificando frecuencia, caché, socket, núcleos y características.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Práctica 3 - Actualización de memoria RAM</h3>
+
+        <p>
+          Se realizó la ampliación de memoria RAM en equipos de cómputo
+          para mejorar el rendimiento del sistema.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Práctica 4 - Desensamble de componentes</h3>
+
+        <p>
+          Se desmontaron componentes internos de un equipo de cómputo
+          para conocer sus conexiones y funcionamiento.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="procesadores">
+
+    <h2>Procesadores</h2>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Procesadores Intel</h3>
+
+        <ul>
+          <li>Intel Core i9</li>
+          <li>Intel Core i7</li>
+          <li>Intel Core i5</li>
+          <li>Intel Xeon</li>
+          <li>Intel Celeron</li>
+        </ul>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Procesadores AMD</h3>
+
+        <ul>
+          <li>AMD Ryzen 9</li>
+          <li>AMD Ryzen 7</li>
+          <li>AMD Ryzen 5</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="memorias">
+
+    <h2>Memorias</h2>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>RAM</h3>
+
+        <p>
+          Memoria principal utilizada para almacenar información temporalmente.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>ROM</h3>
+
+        <p>
+          Memoria de solo lectura que contiene instrucciones permanentes.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Memoria Caché</h3>
+
+        <p>
+          Memoria rápida utilizada para mejorar el rendimiento del procesador.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="gamas">
+
+    <h2>Gamas de Equipo</h2>
+
+    <div class="grid">
+
+      <div class="card">
+
+        <h3>Gama Baja</h3>
+
+        <p>
+          Equipos básicos para navegación y tareas escolares.
+          <h4>Características:</h4>
+          <li>Bajo costo</li>
+          <li>Rendimiento básico</li>
+          <li>Componentes sencillos</li>
+          <li>Menor capacidad de almacenamiento y memoria</li>
+          <li>Consumen menos energía</li>
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Gama Media</h3>
+
+        <p>
+          Equipos equilibrados para multitarea y aplicaciones exigentes.
+          <h4>Características:</h4>
+          <li>Rendimiento moderado</li>
+          <li>Buen equilibrio entre precio y desempeño</li>
+          <li>Mayor memoria y almacenamiento</li>
+          <li>Permiten multitarea</li>
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Gama Alta</h3>
+
+        <p>
+          Equipos potentes para edición, gaming y trabajo profesional.
+          <h4>Características:</h4>
+          <li>Alto rendimiento</li>
+          <li>Componentes avanzados</li>
+          <li>Gran capacidad de memoria y almacenamiento</li>
+          <li>Procesamiento rápido</li>
+          <li>Mayor costo</li>
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="cotizaciones">
+
+    <h2>Cotizaciones</h2>
+
+    <table>
+
+      <tr>
+        <th>Equipo</th>
+        <th>Procesador</th>
+        <th>RAM</th>
+        <th>Precio</th>
+      </tr>
+
+      <tr>
+        <td>Básico</td>
+        <td>Intel i3</td>
+        <td>8 GB</td>
+        <td>$8,000 MXN</td>
+      </tr>
+
+      <tr>
+        <td>Intermedio</td>
+        <td>Ryzen 5</td>
+        <td>16 GB</td>
+        <td>$15,000 MXN</td>
+      </tr>
+
+      <tr>
+        <td>Avanzado</td>
+        <td>Intel i9</td>
+        <td>32 GB</td>
+        <td>$30,000 MXN</td>
+      </tr>
+
+    </table>
+
+  </section>
+
+  <footer>
+
+    <h3>Instituto Tecnológico de Saltillo</h3>
+
+    <br>
+
+    <p>
+      Proyecto de Arquitectura de Computadoras
+    </p>
+
+    <br>
+
+    <p>
+      CIELO AMY TOVAR CERDA
+    </p>
+
+  </footer>
+
+</body>
+</html>
