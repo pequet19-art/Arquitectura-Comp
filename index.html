@@ -72,16 +72,18 @@
     }
 
     .card{
-  background:white;
-  padding:25px;
-  border-radius:15px;
-  box-shadow:0 5px 15px rgba(0,0,0,0.1);
-  transition:0.3s;
-}
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      transition:0.3s;
+      cursor:pointer;
+    }
 
-.card:hover{
-  transform:translateY(-5px);
-}
+    .card:hover{
+      transform:translateY(-5px);
+      background:#fdf0f7;
+    }
 
     .grid{
       display:grid;
@@ -120,6 +122,118 @@
       margin-top:40px;
     }
 
+    /* ==========================================================================
+       ESTILOS PARA LAS VENTANAS EMERGENTES (MODALES) 
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 35px;
+      border-radius: 15px;
+      max-width: 950px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      position: relative;
+      transform: translateY(-20px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 30px;
+      background: none;
+      border: none;
+      color: #a10d63;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .close-btn:hover {
+      color: #ff4da6;
+    }
+
+    .modal-content h3 {
+      color: #a10d63;
+      margin-bottom: 20px;
+      font-size: 26px;
+      border-bottom: 2px solid #a10d63;
+      padding-bottom: 10px;
+    }
+
+    .modal-content h4 {
+      color: #a10d63;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      font-size: 20px;
+      border-left: 4px solid #a10d63;
+      padding-left: 10px;
+    }
+
+    .modal-content h5 {
+      color: #333;
+      font-size: 17px;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .modal-content p {
+      margin-bottom: 12px;
+      line-height: 1.6;
+      color: #444;
+      text-align: justify;
+    }
+
+    .modal-content ul {
+      margin-bottom: 15px;
+    }
+
+    .modal-content li {
+      margin-bottom: 6px;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    .info-desarrollada {
+      margin-top: 20px;
+    }
+
+    .nota-bloque {
+      background: #fdf0f7;
+      border-left: 4px solid #a10d63;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
   </style>
 
 </head>
@@ -127,23 +241,15 @@
 <body>
 
   <header>
-
     <h1>Arquitectura de Computadoras</h1>
-
     <p>Proyecto final</p>
-
     <br>
-
     <h3>Instituto Tecnológico de Saltillo</h3>
-
     <br>
-
     <h2 style="color:white;">CIELO AMY TOVAR CERDA</h2>
-
   </header>
 
   <nav>
-
     <ul>
       <li><a href="#inicio">Inicio</a></li>
       <li><a href="#temario">Temario</a></li>
@@ -153,224 +259,347 @@
       <li><a href="#gamas">Gamas</a></li>
       <li><a href="#cotizaciones">Cotizaciones</a></li>
     </ul>
-
   </nav>
 
   <section id="inicio">
-
     <h2>Bienvenido</h2>
-
-    <div class="card">
-
+    <div class="card" style="cursor: default; background: white;">
       <p>
         Esta página web contiene el contenido visto durante el curso de Arquitectura de Computadoras,
         incluyendo prácticas, investigaciones, procesadores, memorias, gamas de equipo y cotizaciones.
       </p>
-
     </div>
-
   </section>
 
   <section id="temario">
-
-    <h2>Temario</h2>
-
+    <h2>Temario de las Unidades</h2>
+    <p style="margin-bottom: 20px; color: #666;">Haz clic en cualquiera de las unidades para ver el desarrollo conceptual avanzado y detallado de cada tema.</p>
+    
     <div class="grid">
 
-      <div class="card">
-
+      <div class="card" onclick="openModal('modal-u1')">
         <h3>Unidad 1: Arquitecturas de cómputo</h3>
+        <p style="margin-top:10px; font-size:14px; color:#a10d63; font-weight:bold;">Ver temas desarrollados →</p>
+      </div>
 
-        <ul>
-
-        <li><strong>1.1 Modelos de arquitecturas de cómputo</strong></li>
-
-        <ul>
-          <li>1.1.1 Clásicas</li>
-          <li>1.1.2 Segmentadas</li>
-          <li>1.1.3 De multiprocesamiento</li>
-        </ul>
-
-        <br>
-
-        <li><strong>1.2 Análisis de los componentes</strong></li>
-
-        <ul>
-
-          <li><strong>1.2.1 CPU</strong></li>
-
-          <ul>
-            <li>1.2.1.1 Arquitecturas</li>
-            <li>1.2.1.2 Tipos</li>
-            <li>1.2.1.3 Características</li>
-            <li>1.2.1.4 Funcionamiento (ALU, unidad de control, registros y buses internos)</li>
-          </ul>
-
-          <br>
-
-          <li><strong>1.2.2 Memoria</strong></li>
-
-          <ul>
-            <li>1.2.2.1 Conceptos básicos del manejo de la memoria</li>
-            <li>1.2.2.2 Memoria principal semiconductora</li>
-            <li>1.2.2.3 Memoria caché</li>
-          </ul>
-
-          <br>
-
-          <li><strong>1.2.3 Manejo de entrada/salida</strong></li>
-
-          <ul>
-            <li>1.2.3.1 Módulos de entrada/salida</li>
-            <li>1.2.3.2 Entrada/salida programada</li>
-            <li>1.2.3.3 Entrada/salida mediante interrupciones</li>
-            <li>1.2.3.4 Acceso directo a memoria</li>
-            <li>1.2.3.5 Canales y procesadores de entrada/salida</li>
-          </ul>
-
-          <br>
-
-          <li><strong>1.2.4 Buses</strong></li>
-
-          <ul>
-            <li>1.2.4.1 Tipos de buses</li>
-            <li>1.2.4.2 Estructura de los buses</li>
-            <li>1.2.4.3 Jerarquías de buses</li>
-          </ul>
-
-          <br>
-
-          <li><strong>1.2.5 Interrupciones</strong></li>
-
-        </ul>
-
-      </ul>
-
-    </div>
-
-      <div class="card">
-
+      <div class="card" onclick="openModal('modal-u2')">
         <h3>Unidad 2: Estructura y funcionamiento de la CPU</h3>
+        <p style="margin-top:10px; font-size:14px; color:#a10d63; font-weight:bold;">Ver temas desarrollados →</p>
+      </div>
 
-        <ul>
-
-        <li>2.1 Organización del procesador</li>
-
-        <br>
-
-        <li><strong>2.2 Estructura de registros</strong></li>
-
-        <ul>
-          <li>2.2.1 Registros visibles para el usuario</li>
-          <li>2.2.2 Registros de control y de estados</li>
-          <li>2.2.3 Ejemplos de organización de registros de CPU reales</li>
-        </ul>
-
-        <br>
-
-        <li><strong>2.3 El ciclo de instrucción</strong></li>
-
-        <ul>
-          <li>2.3.1 Ciclo Fetch-Decode-Execute</li>
-          <li>2.3.2 Segmentación de instrucciones</li>
-          <li>2.3.3 Conjunto de instrucciones: características y funciones</li>
-          <li>2.3.4 Modos de direccionamiento y formatos</li>
-        </ul>
-
-      </ul>
-
-    </div>
-
-      <div class="card">
-
+      <div class="card" onclick="openModal('modal-u3')">
         <h3>Unidad 3: Selección de componentes</h3>
+        <p style="margin-top:10px; font-size:14px; color:#a10d63; font-weight:bold;">Ver temas desarrollados →</p>
+      </div>
 
-       <ul>
-        <li>3.1 Chip Set</li>
-        <li>3.2 Aplicaciones</li>
-        <li>3.3 Ambientes de servicio</li>
-      </ul>
-
-    </div>
-
-      <div class="card">
-
+      <div class="card" onclick="openModal('modal-u4')">
         <h3>Unidad 4: Procesamiento paralelo</h3>
-
-        <ul>
-          <li>4.1 Procesamiento paralelo</li>
-          <li>4.2 Multinúcleo</li>
-          <li>4.3 Procesamiento simultáneo</li>
-        </ul>
-
+        <p style="margin-top:10px; font-size:14px; color:#a10d63; font-weight:bold;">Ver temas desarrollados →</p>
       </div>
 
     </div>
-
   </section>
 
+  <div id="modal-u1" class="modal-overlay" onclick="closeModal('modal-u1')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeModal('modal-u1')">&times;</button>
+      <h3>Unidad 1: Arquitecturas de Cómputo</h3>
+      
+      <div class="info-desarrollada">
+        <h4>1.1 Modelos de Arquitecturas de Cómputo</h4>
+        <p>La arquitectura de computadoras es el conjunto de técnicas y métodos utilizados para diseñar sistemas computacionales. Define cómo interactúan los componentes físicos y lógicos para ejecutar programas y procesar información.</p>
+        <p>La arquitectura establece la organización de la memoria, la comunicación entre dispositivos y la forma en que el procesador ejecuta instrucciones. Gracias a ella es posible optimizar el rendimiento, la velocidad y la eficiencia energética de los equipos de cómputo. Actualmente existen diferentes modelos arquitectónicos que buscan mejorar el procesamiento de datos y permitir la ejecución de tareas más complejas.</p>
+        
+        <h5>1.1.1 Arquitecturas Clásicas</h5>
+        <p>Las arquitecturas clásicas se basan principalmente en el modelo Von Neumann. En este modelo, los datos y las instrucciones se almacenan en una misma memoria y son accedidos mediante un único bus de comunicación. Su funcionamiento consiste en buscar una instrucción en memoria, decodificarla y ejecutarla. Este proceso se repite continuamente durante la operación del sistema.</p>
+        <p>Frente a esto, la <strong>Arquitectura Harvard</strong> surgió como una alternativa clásica que separa físicamente el almacenamiento y las vías de comunicación (buses individuales) para las instrucciones y para los datos, permitiendo accesos simultáneos y paralelos en el mismo ciclo.</p>
+        <div class="nota-bloque">
+          <strong>El Cuello de Botella de Von Neumann:</strong> Debido a que el procesador y la memoria principal están separados, y al utilizar un único canal común de transferencia, la CPU se ve obligada a esperar constantemente a que finalicen las operaciones de lectura o escritura en memoria, limitando la velocidad máxima teórica de procesamiento del equipo sin importar qué tan rápido trabaje el silicio del procesador.
+        </div>
+        <ul>
+          <li><strong>Ventajas del modelo Von Neumann:</strong> Sencillez estructural extrema en el diseño de las líneas de la tarjeta madre, costos de fabricación reducidos y flexibilidad de asignación de memoria para software diverso.</li>
+          <li><strong>Desventajas:</strong> Restricción severa de velocidad por bus único compartida y menor rendimiento bruto comparado con topologías que separan buses de datos e instrucciones.</li>
+        </ul>
+        
+        <h5>1.1.2 Arquitecturas Segmentadas</h5>
+        <p>La segmentación divide la ejecución de una instrucción en varias etapas independientes. Cada etapa puede trabajar simultáneamente sobre diferentes instrucciones.</p>
+        <p>Las etapas más comunes son:</p>
+        <ul>
+          <li><strong>Fetch (búsqueda):</strong> Extracción de la instrucción desde la memoria o el caché L1 de instrucciones.</li>
+          <li><strong>Decode (decodificación):</strong> Interpretación del código binario por la unidad de control para identificar los operandos.</li>
+          <li><strong>Execute (ejecución):</strong> Activación de las compuertas lógicas de la ALU para procesar la operación matemática o lógica.</li>
+          <li><strong>Memory Access (acceso a memoria):</strong> Lectura o escritura de datos en los registros de memoria interna si es requerido.</li>
+          <li><strong>Write Back (escritura del resultado):</strong> Almacenamiento definitivo del resultado final en los registros internos asignados.</li>
+        </ul>
+        <p>Esta técnica aumenta considerablemente la velocidad de procesamiento.</p>
+        
+        <h5>1.1.3 Arquitecturas de Multiprocesamiento</h5>
+        <p>Utilizan múltiples procesadores o múltiples núcleos trabajando al mismo tiempo para resolver tareas. Son utilizadas en servidores, centros de datos, supercomputadoras e inteligencia artificial. Su principal ventaja es la capacidad de ejecutar procesos paralelos.</p>
+
+        <h4>1.2 Análisis de los Componentes</h4>
+        <p>Los sistemas computacionales están formados por diversos componentes que trabajan de manera coordinada para procesar información. Los componentes principales son la CPU, la memoria, los dispositivos de Entrada/Salida, los buses y las interrupciones.</p>
+        
+        <h5>1.2.1 CPU</h5>
+        <p>La Unidad Central de Procesamiento es el cerebro de la computadora. Su función es interpretar y ejecutar instrucciones. La CPU controla todas las operaciones del sistema y coordina el trabajo de los demás componentes.</p>
+        
+        <p><strong>1.2.1.1 Arquitecturas de CPU:</strong></p>
+        <ul>
+          <li><strong>CISC:</strong> Utiliza instrucciones complejas que pueden realizar múltiples operaciones.</li>
+          <li><strong>RISC:</strong> Utiliza instrucciones simples y rápidas que mejoran la eficiencia.</li>
+        </ul>
+        
+        <p><strong>1.2.1.2 Tipos de CPU:</strong> Procesadores de escritorio, procesadores móviles, procesadores para servidores y procesadores embebidos. Cada tipo está diseñado para diferentes necesidades y niveles de rendimiento.</p>
+        
+        <p><strong>1.2.1.3 Características:</strong> Las características principales de un procesador son: frecuencia de reloj, número de núcleos, número de hilos, memoria caché, consumo energético y arquitectura. Estas características determinan el rendimiento general del equipo.</p>
+        
+        <p><strong>1.2.1.4 Funcionamiento:</strong> La CPU trabaja mediante varios componentes internos:</p>
+        <ul>
+          <li><strong>ALU:</strong> Realiza operaciones matemáticas y lógicas.</li>
+          <li><strong>Unidad de Control:</strong> Coordina la ejecución de instrucciones.</li>
+          <li><strong>Registros:</strong> Almacenan información temporal.</li>
+          <li><strong>Buses Internos:</strong> Transportan datos y señales entre los componentes.</li>
+        </ul>
+
+        <h5>1.2.2 Memoria</h5>
+        <p>La memoria es el componente encargado de almacenar información y programas. Existen distintos tipos de memoria según su velocidad, capacidad y función.</p>
+        <p><strong>1.2.2.1 Conceptos Básicos:</strong> La memoria permite guardar datos temporal o permanentemente. Sus principales características son: capacidad, velocidad, tiempo de acceso y costo.</p>
+        <p><strong>1.2.2.2 Memoria Principal Semiconductora:</strong> Está formada principalmente por: <strong>RAM</strong> (Memoria temporal utilizada por los programas en ejecución) y <strong>ROM</strong> (Memoria permanente que almacena instrucciones esenciales para el arranque).</p>
+        <p><strong>1.2.2.3 Memoria Caché:</strong> Es una memoria de alta velocidad ubicada entre la CPU y la RAM. Su objetivo es reducir el tiempo de acceso a los datos más utilizados. Niveles de caché: L1, L2, L3.</p>
+
+        <h5>1.2.3 Manejo de Entrada y Salida</h5>
+        <p>Permite la comunicación entre la computadora y el exterior. Se divide en dispositivos de Entrada (Teclado, ratón, escáner, micrófono) y dispositivos de Salida (Monitor, impresora, bocinas, proyector).</p>
+        <p><strong>1.2.3.1 Módulos de Entrada/Salida:</strong> Son circuitos que permiten la comunicación entre la CPU y los dispositivos periféricos. Sus funciones principales son: controlar dispositivos, transferir datos y detectar errores.</p>
+        <p><strong>1.2.3.2 Entrada/Salida Programada:</strong> La CPU supervisa continuamente el estado de los dispositivos. Es un método simple pero poco eficiente.</p>
+        <p><strong>1.2.3.3 Entrada/Salida Mediante Interrupciones:</strong> Los dispositivos notifican a la CPU cuando requieren atención. Esto mejora el rendimiento porque evita la espera constante.</p>
+        <p><strong>1.2.3.4 Acceso Directo a Memoria (DMA):</strong> Permite que los dispositivos transfieran datos directamente a la memoria sin intervención continua de la CPU. Esto reduce la carga de trabajo del procesador.</p>
+        <p><strong>1.2.3.5 Canales y Procesadores de Entrada/Salida:</strong> Son procesadores especializados que administran las operaciones de entrada y salida de forma independiente. Se utilizan principalmente en sistemas de alto rendimiento.</p>
+
+        <h5>1.2.4 Buses</h5>
+        <p>Los buses son medios de comunicación que conectan los componentes de la computadora. Permiten transferir información entre CPU, memoria y dispositivos.</p>
+        <p><strong>1.2.4.1 Tipos de Buses:</strong> Bus de Datos (transporta información), Bus de Direcciones (indica la ubicación de los datos) y Bus de Control (transporta señales de control).</p>
+        <p><strong>1.2.4.2 Estructura de los Buses:</strong> Está formada por líneas eléctricas y protocolos de comunicación. Su diseño influye directamente en la velocidad del sistema.</p>
+        <p><strong>1.2.4.3 Jerarquías de Buses:</strong> Los sistemas modernos utilizan varios niveles de buses para optimizar el rendimiento y reducir la congestión.</p>
+
+        <h5>1.2.5 Interrupciones</h5>
+        <p>Las interrupciones son señales que suspenden temporalmente la ejecución de un programa para atender eventos importantes. Tipos: interrupciones de hardware, interrupciones de software, interrupciones internas e interrupciones externas.</p>
+        <p><strong>Ventajas:</strong> Mayor eficiencia, mejor respuesta del sistema y aprovechamiento óptimo de la CPU.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-u2" class="modal-overlay" onclick="closeModal('modal-u2')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeModal('modal-u2')">&times;</button>
+      <h3>Unidad 2: Estructura y Funcionamiento de la CPU</h3>
+      
+      <div class="info-desarrollada">
+        <h4>2.1 Organización del Procesador</h4>
+        <p>El procesador o CPU (Central Processing Unit) es el componente encargado de ejecutar las instrucciones de los programas y coordinar todas las actividades del sistema computacional. Es considerado el cerebro de la computadora debido a que controla el funcionamiento de los demás componentes.</p>
+        <p>La organización interna de un procesador está formada por diversos elementos que trabajan conjuntamente para procesar información de manera eficiente. Entre ellos se encuentran la Unidad de Control, la Unidad Aritmética Lógica, los registros internos y la memoria caché.</p>
+        <p>Los componentes principales del procesador son: Unidad de Control (UC), Unidad Aritmética Lógica (ALU), Registros, Memoria Caché y Buses internos.</p>
+
+        <h4>2.2 Estructura de Registros</h4>
+        <p>Los registros son pequeñas áreas de almacenamiento ubicadas dentro del procesador. Son mucho más rápidos que la memoria RAM y permiten guardar datos temporales mientras se ejecutan las instrucciones. La CPU utiliza los registros para almacenar operandos, direcciones de memoria y resultados intermedios de operaciones matemáticas y lógicas.</p>
+        <p><strong>Ventajas de los registros:</strong> Acceso extremadamente rápido, mejor rendimiento del procesador y reducción de accesos a memoria principal.</p>
+        
+        <h5>2.2.1 Registros Visibles para el Usuario</h5>
+        <p>Son registros que pueden ser utilizados directamente por los programas. Tipos:</p>
+        <ul>
+          <li><strong>Registros de propósito general:</strong> Almacenan datos utilizados por las instrucciones.</li>
+          <li><strong>Registros de datos:</strong> Guardan valores numéricos para operaciones matemáticas.</li>
+          <li><strong>Registros de direcciones:</strong> Almacenan ubicaciones de memoria.</li>
+          <li><strong>Acumuladores:</strong> Guardan resultados temporales de operaciones.</li>
+        </ul>
+        
+        <h5>2.2.2 Registros de Control y Estado</h5>
+        <p>Son utilizados por el sistema operativo y por la CPU para controlar el funcionamiento del sistema. Principales registros:</p>
+        <ul>
+          <li><strong>Contador de Programa (PC):</strong> Indica la dirección de la siguiente instrucción a ejecutar.</li>
+          <li><strong>Registro de Instrucción (IR):</strong> Almacena la instrucción actual.</li>
+          <li><strong>Registro de Estado:</strong> Contiene indicadores o banderas del procesador (flags).</li>
+          <li><strong>Puntero de Pila (SP):</strong> Controla la pila utilizada durante la ejecución de programas.</li>
+        </ul>
+        
+        <h5>2.2.3 Ejemplos de Organización de Registros en CPU Reales</h5>
+        <p>Los procesadores modernos como Intel Core y AMD Ryzen utilizan registros especializados para optimizar el procesamiento de datos. Las arquitecturas de 64 bits permiten manejar mayores cantidades de memoria y procesar información más rápidamente que las arquitecturas de 32 bits.</p>
+
+        <h4>2.3 El Ciclo de Instrucción</h4>
+        <p>El ciclo de instrucción es el conjunto de pasos que sigue el procesador para ejecutar una instrucción almacenada en memoria. Este proceso ocurre millones de veces por segundo y constituye la base del funcionamiento de cualquier computadora.</p>
+        
+        <h5>2.3.1 Ciclo Fetch-Decode-Execute</h5>
+        <ul>
+          <li><strong>Fetch (Búsqueda):</strong> La CPU obtiene la instrucción desde la memoria principal.</li>
+          <li><strong>Decode (Decodificación):</strong> La instrucción es interpretada por la Unidad de Control.</li>
+          <li><strong>Execute (Ejecución):</strong> Se realiza la operación indicada por la instrucción.</li>
+        </ul>
+        
+        <h5>2.3.2 Segmentación de Instrucciones</h5>
+        <p>La segmentación o Pipeline divide el ciclo de instrucción en varias etapas para aumentar el rendimiento. Ventajas: Mayor velocidad, mejor aprovechamiento del hardware e incremento del rendimiento general.</p>
+        
+        <h5>2.3.3 Conjunto de Instrucciones</h5>
+        <p>Es el conjunto de operaciones que un procesador puede ejecutar. Tipos: Operaciones aritméticas, operaciones lógicas, transferencia de datos, control de flujo y entrada y salida.</p>
+        
+        <h5>2.3.4 Modos de Direccionamiento y Formatos</h5>
+        <p>Los modos de direccionamiento determinan cómo se localizan los operandos de una instrucción. Tipos: Inmediato, Directo, Indirecto, Indexado y Relativo.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-u3" class="modal-overlay" onclick="closeModal('modal-u3')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeModal('modal-u3')">&times;</button>
+      <h3>Unidad 3: Selección de Componentes</h3>
+      
+      <div class="info-desarrollada">
+        <h4>3.1 Chipset</h4>
+        <p>El chipset es un conjunto de circuitos integrados ubicados en la tarjeta madre que se encarga de controlar y coordinar la comunicación entre el procesador, la memoria RAM, los dispositivos de almacenamiento y los periféricos. Es uno de los componentes más importantes de una computadora porque determina las capacidades y compatibilidades del sistema.</p>
+        <p>Los chipsets modernos integran diversas funciones que anteriormente se encontraban distribuidas en varios circuitos independientes. Gracias a esto se logra un mejor rendimiento, menor consumo de energía y mayor eficiencia en la transferencia de datos.</p>
+        
+        <h5>3.1.1 Unidad Central de Procesamiento</h5>
+        <p>La Unidad Central de Procesamiento (CPU) es el componente encargado de ejecutar instrucciones y realizar operaciones matemáticas y lógicas. Su rendimiento depende de factores como la frecuencia de reloj, el número de núcleos, la memoria caché y la arquitectura utilizada. Características principales: Frecuencia de reloj, número de núcleos, número de hilos, memoria caché y arquitectura de 32 o 64 bits.</p>
+        
+        <h5>3.1.2 Controlador del Bus</h5>
+        <p>El controlador del bus es el encargado de administrar la comunicación entre los diferentes componentes de la computadora mediante los buses del sistema. Funciones: Coordinar transferencias de datos, controlar el acceso al bus, administrar prioridades de comunicación y optimizar el tráfico de información.</p>
+        
+        <h5>3.1.3 Puertos de Entrada y Salida (E/S)</h5>
+        <p>Los puertos de entrada y salida permiten la conexión de dispositivos externos con la computadora. A través de ellos se pueden enviar y recibir datos desde periféricos como teclados, impresoras, monitores y memorias USB. Ejemplos: USB, HDMI, VGA, Ethernet, Audio, DisplayPort.</p>
+        
+        <h5>3.1.4 Controlador de Interrupciones</h5>
+        <p>El controlador de interrupciones es un circuito especializado encargado de gestionar las solicitudes de interrupción generadas por los dispositivos del sistema. Ventajas: Mejor aprovechamiento de la CPU, respuesta rápida a eventos y mayor eficiencia del sistema. Aplicaciones: Teclados, ratones, tarjetas de red, discos duros.</p>
+        
+        <h5>3.1.5 Controlador de Acceso Directo a Memoria (DMA)</h5>
+        <p>El controlador DMA permite que ciertos dispositivos transfieran datos directamente hacia o desde la memoria principal sin requerir la intervención constante de la CPU. Beneficios: Mayor velocidad de transferencia, menor carga para la CPU y mejor rendimiento general. Dispositivos que utilizan DMA: Discos duros, SSD, tarjetas de red, tarjetas de sonido.</p>
+        
+        <h5>3.1.6 Circuitos de Temporización</h5>
+        <p>Los circuitos de temporización son responsables de generar señales de reloj que sincronizan el funcionamiento de todos los componentes de la computadora. Funciones: Generar pulsos de reloj, coordinar operaciones, sincronizar componentes y controlar velocidades de procesamiento.</p>
+        
+        <h5>3.1.7 Circuitos de Control</h5>
+        <p>Los circuitos de control supervisan y coordinan las actividades internas de la computadora. Funciones principales: Interpretar señales de control, coordinar procesos internos, supervisar transferencias de datos y gestionar recursos del sistema.</p>
+        
+        <h5>3.1.8 Controlador de Video</h5>
+        <p>El controlador de video es el componente encargado de procesar la información gráfica y enviarla al monitor. Puede estar integrado en la tarjeta madre o formar parte de una tarjeta gráfica dedicada. Funciones: Procesamiento gráfico, renderizado de imágenes, reproducción multimedia y soporte para videojuegos. Ejemplos: NVIDIA GeForce, AMD Radeon, Intel Graphics.</p>
+
+        <h4>3.2 Aplicaciones</h4>
+        <p>La selección de componentes depende de las aplicaciones para las cuales será utilizado el sistema computacional. Cada aplicación requiere características específicas en términos de procesamiento, almacenamiento y consumo energético.</p>
+        <p><strong>3.2.1 Entrada y Salida:</strong> Sistemas de entrada (teclado, ratón) y salida (monitor, impresora) que permiten la interacción.</p>
+        <p><strong>3.2.2 Almacenamiento:</strong> Almacenamiento temporal o permanente mediante tecnologías como HDD (discos magnéticos), SSD (memoria flash de alta velocidad) y almacenamiento en la nube.</p>
+        <p><strong>3.2.3 Fuentes de Alimentación:</strong> Convierte la corriente alterna en corriente continua estable. Tipos: ATX, SFX, Modulares y Semimodulares.</p>
+
+        <h4>3.3 Ambientes de Servicio</h4>
+        <p>Los ambientes de servicio representan los distintos contextos donde pueden operar los sistemas computacionales. La selección adecuada de componentes depende del entorno:</p>
+        <ul>
+          <li><strong>Negocios:</strong> Enfoque centrado en confiabilidad, seguridad y disponibilidad para sistemas contables, nóminas y bases de datos.</li>
+          <li><strong>Industria:</strong> Computadoras preparadas para automatización industrial, control de procesos y robótica bajo condiciones extremas.</li>
+          <li><strong>Comercio Electrónico:</strong> Servidores con alta disponibilidad 24/7, seguridad avanzada y escalabilidad para tiendas en línea y plataformas de pago.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-u4" class="modal-overlay" onclick="closeModal('modal-u4')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeModal('modal-u4')">&times;</button>
+      <h3>Unidad 4: Procesamiento Paralelo</h3>
+      
+      <div class="info-desarrollada">
+        <h4>4.1 Aspectos Básicos de la Computación Paralela</h4>
+        <p>La computación paralela es una forma de cómputo en la que muchas instrucciones se ejecutan de forma simultánea. Se basa en el principio de que los problemas grandes a menudo se pueden dividir en partes más pequeñas que luego se resuelven al mismo tiempo ("en paralelo"). Esto rompe las limitaciones físicas de la frecuencia de reloj mononúcleo y mejora drásticamente el rendimiento de procesamiento del hardware.</p>
+        <p>Su importancia radica en la necesidad de procesar volúmenes masivos de datos en la actualidad, siendo la base fundamental de disciplinas de vanguardia como la Inteligencia Artificial profunda, las simulaciones de física cuántica, el análisis meteorológico y la minería de datos de gran escala (Big Data).</p>
+
+        <h4>4.2 Tipos de Computación Paralela</h4>
+        <p>El paralelismo se puede clasificar y abordar desde diferentes niveles del sistema computacional, desde el diseño de los registros de datos elementales hasta la arquitectura lógica de la ejecución de hilos de software.</p>
+        
+        <h5>4.2.1 Clasificación (Taxonomía de Flynn)</h5>
+        <p>La clasificación más extendida para los sistemas de procesamiento paralelo fue propuesta por Michael J. Flynn y organiza las computadoras en cuatro categorías estructurales basadas en el número de flujos de instrucciones y flujos de datos concurrentes:</p>
+        <ul>
+          <li><strong>SISD (Single Instruction, Single Data):</strong> Una única instrucción actúa sobre un único flujo de datos por ciclo de reloj. Es la arquitectura secuencial clásica tradicional (modelo Von Neumann puro).</li>
+          <li><strong>SIMD (Single Instruction, Multiple Data):</strong> Una única instrucción controla múltiples unidades de procesamiento, donde cada una de ellas aplica la misma operación matemática de manera simultánea a datos diferentes. Se utiliza en procesadores vectoriales y tarjetas gráficas (GPU).</li>
+          <li><strong>MISD (Multiple Instruction, Single Data):</strong> Múltiples instrucciones operan en paralelo sobre un mismo flujo de datos único. Es un modelo teórico poco común utilizado en sistemas de tolerancia a fallos críticos (como navegación espacial).</li>
+          <li><strong>MIMD (Multiple Instruction, Multiple Data):</strong> Múltiples procesadores independientes ejecutan simultáneamente flujos de instrucciones diferentes sobre flujos de datos completamente independientes. Las CPU multinúcleo modernas y los clústeres entran en esta categoría.</li>
+        </ul>
+
+        <h5>4.2.2 Arquitectura de Computadoras Secuenciales</h5>
+        <p>Las arquitecturas secuenciales ejecutan una sola instrucción a la vez en un orden estrictamente lineal determinados por el Contador de Programa (PC). Aunque estas arquitecturas implementan mejoras de velocidad mediante la segmentación básica (pipelining) o el diseño superescalar (múltiples ALU funcionales), siguen limitadas por la velocidad del bus de comunicación y la barrera térmica, haciendo indispensable el salto hacia esquemas multiprocesador paralelos.</p>
+
+        <h5>4.2.3 Organización de Direcciones de Memoria</h5>
+        <p>En entornos paralelos, la memoria física se organiza lógicamente para optimizar el acceso de datos de los núcleos concurrentes. La forma en que se direccionan y asocian las palabras de memoria define los límites de rendimiento, dividiéndose principalmente en direccionamiento en espacios de memoria unificados globables o espacios de memoria locales distribuidos por nodos independientes.</p>
+
+        <h4>4.3 Sistemas de Memoria (Compartida). Multiprocesadores</h4>
+        <p>Los sistemas multiprocesador de memoria compartida constan de múltiples CPU físicas que comparten un único espacio de direccionamiento de memoria global común. Cualquier cambio realizado por un procesador en una dirección de memoria es visible de forma inmediata por los demás.</p>
+        <p>Se organizan bajo el modelo <strong>UMA (Uniform Memory Access)</strong>, donde el tiempo de acceso a la RAM es idéntico para todos los núcleos. Sin embargo, sufren de problemas de escalabilidad debido a la contención en el bus y requieren protocolos avanzados como **MESI** para resolver los problemas de coherencia de caché.</p>
+
+        <h5>4.3.1 Redes de Interconexión Dinámicas o Indirectas</h5>
+        <p>Estas redes conectan los procesadores a los módulos de memoria compartida a través de elementos de conmutación intermedios (switches) programables. Esto permite establecer rutas lógicas de comunicación flexibles y variables según las necesidades instantáneas de transferencia de datos de las CPU concurrentes.</p>
+
+        <h5>4.3.2 Redes Conmutadas</h5>
+        <p>Son la implementación física de las redes dinámicas. Utilizan conmutadores lógicos cruzados (crossbar switches) o redes multietapa (como la red Omega o red Butterfly). Las redes conmutadas multietapa reducen significativamente el número de interruptores físicos requeridos en comparación con una matriz de conmutación completa, logrando un balance eficiente entre costo y velocidad de enrutamiento.</p>
+
+        <h4>4.4 Sistemas de Memoria Construida. Multicomputadores</h4>
+        <p>Los multicomputadores son sistemas paralelos de memoria distribuida. Cada nodo de procesamiento funciona de manera autónoma como una computadora independiente con su propia CPU física y su propio banco de memoria RAM local exclusiva. Los procesadores no pueden acceder directamente a la memoria de otros nodos; la comunicación y el intercambio de información obligatoriamente se realizan mediante el envío de mensajes a través de una red de interconexión explícita.</p>
+        <p>Este enfoque elimina por completo el cuello de botella de la memoria centralizada, lo que permite construir sistemas masivos con miles de nodos de procesamiento independientes.</p>
+
+        <h5>4.4.1 Redes de Interconexión Estáticas</h5>
+        <p>En las redes estáticas, los canales de comunicación de cobre o fibra óptica entre los nodos de procesamiento están fijados de manera permanente y rígida. La topología física de la red determina cómo se enrutan los mensajes. Las topologías estáticas más utilizadas en multicomputadores incluyen:</p>
+        <ul>
+          <li><strong>Anillo (Ring):</strong> Los nodos se conectan en una vía circular cerrada secuencial.</li>
+          <li><strong>Malla (Mesh 2D):</strong> Los nodos se organizan en filas y columnas bidimensionales, donde cada nodo se conecta con sus vecinos más cercanos.</li>
+          <li><strong>Toro (Torus):</strong> Una variante avanzada de la malla donde los nodos ubicados en los extremos se conectan directamente con los del extremo opuesto, eliminando las fronteras y reduciendo la latencia de viaje del mensaje.</li>
+          <li><strong>Hipercubo (Hypercube):</strong> Topología de n-dimensiones de alta conectividad donde la distancia máxima entre cualquier par de nodos crece de forma logarítmica, ideal para la transferencia masiva y rápida de mensajes en supercomputadoras.</li>
+        </ul>
+
+        <h4>4.5 Casos de Estudio</h4>
+        <p>Para consolidar los conceptos lógicos explicados en la unidad, los sistemas computacionales comerciales implementan estas arquitecturas en diferentes escalas operacionales:</p>
+        <ul>
+          <li><strong>Procesadores Multinúcleo Comerciales (Intel Core / AMD Ryzen):</strong> Representan casos de estudio de multiprocesadores de memoria compartida (MIMD / UMA). Implementan protocolos MESI avanzados de control de coherencia de caché y buses internos en anillo de velocidad ultra alta.</li>
+          <li><strong>Arquitecturas de GPUs Modernas (NVIDIA Ampere / Ada Lovelace):</strong> Casos de estudio puros de procesamiento masivo basado en el modelo SIMD de la Taxonomía de Flynn, donde miles de núcleos CUDA de sombreado aplican operaciones aritméticas de matrices idénticas al mismo tiempo sobre flujos masivos independientes de pixeles u operaciones de redes neuronales.</li>
+          <li><strong>Clústeres de Cómputo y Supercomputadoras (ej. Frontera / Fugaku / Summit):</strong> Casos de estudio de arquitecturas masivas multicomputador de memoria distribuida construida. Interconectan miles de servidores de cómputo independientes mediante redes de fibra óptica estáticas de alto rendimiento (InfiniBand), coordinando el procesamiento mediante librerías de paso de mensajes estandarizadas (MPI).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
   <section id="practicas">
-
     <h2>Prácticas Realizadas</h2>
-
     <div class="grid">
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>Práctica 1 - Componentes principales</h3>
-
-        <p>
+        <p style="margin-top:10px;">
           Consistio en conocer los principales componentes de una computadora y su función. Se estudiaron la tarjeta madre, el CPU, la memoria RAM, el disco duro y el SSD, comprendiendo cómo trabajan juntos para procesar información, almacenar datos y mejorar el rendimiento del equipo.
         </p>
-
       </div>
 
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>Práctica 2 - Procesadores</h3>
-
-        <p>
+        <p style="margin-top:10px;">
           Se analizaron diferentes procesadores Intel Celeron, Xeon y Dual-Core,
           identificando frecuencia, caché, socket, núcleos y características.
         </p>
-
       </div>
 
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>Práctica 3 - Actualización de memoria RAM</h3>
-
-        <p>
+        <p style="margin-top:10px;">
           Se realizó la ampliación de memoria RAM en equipos de cómputo
           para mejorar el rendimiento del sistema.
         </p>
-
       </div>
 
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>Práctica 4 - Desensamble de componentes</h3>
-
-        <p>
+        <p style="margin-top:10px;">
           Se desmontaron componentes internos de un equipo de cómputo
-          para conocer sus conexiones y funcionamiento.
+          para conocer sus conexiones and funcionamiento.
         </p>
-
       </div>
-
     </div>
-
   </section>
 
   <section id="procesadores">
-
     <h2>Procesadores</h2>
-
     <div class="grid">
-
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>Procesadores Intel</h3>
-
         <ul>
           <li>Intel Core i9</li>
           <li>Intel Core i7</li>
@@ -378,177 +607,148 @@
           <li>Intel Xeon</li>
           <li>Intel Celeron</li>
         </ul>
-
       </div>
 
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>Procesadores AMD</h3>
-
         <ul>
           <li>AMD Ryzen 9</li>
           <li>AMD Ryzen 7</li>
           <li>AMD Ryzen 5</li>
         </ul>
-
       </div>
-
     </div>
-
   </section>
 
   <section id="memorias">
-
     <h2>Memorias</h2>
-
     <div class="grid">
-
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>RAM</h3>
-
-        <p>
+        <p style="margin-top:10px;">
           Memoria principal utilizada para almacenar información temporalmente.
         </p>
-
       </div>
 
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>ROM</h3>
-
-        <p>
+        <p style="margin-top:10px;">
           Memoria de solo lectura que contiene instrucciones permanentes.
         </p>
-
       </div>
 
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>Memoria Caché</h3>
-
-        <p>
+        <p style="margin-top:10px;">
           Memoria rápida utilizada para mejorar el rendimiento del procesador.
         </p>
-
       </div>
-
     </div>
-
   </section>
 
   <section id="gamas">
-
     <h2>Gamas de Equipo</h2>
-
     <div class="grid">
-
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>Gama Baja</h3>
-
-        <p>
-          Equipos básicos para navegación y tareas escolares.
-          <h4>Características:</h4>
-          <li>Bajo costo</li>
-          <li>Rendimiento básico</li>
-          <li>Componentes sencillos</li>
-          <li>Menor capacidad de almacenamiento y memoria</li>
-          <li>Consumen menos energía</li>
-        </p>
-
+        <div style="margin-top:10px;">
+          <p>Equipos básicos para navegación y tareas escolares.</p>
+          <h4 style="margin-top:10px; font-size:16px;">Características:</h4>
+          <ul>
+            <li>Bajo costo</li>
+            <li>Rendimiento básico</li>
+            <li>Componentes sencillos</li>
+            <li>Menor capacidad de almacenamiento y memoria</li>
+            <li>Consumen menos energía</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>Gama Media</h3>
-
-        <p>
-          Equipos equilibrados para multitarea y aplicaciones exigentes.
-          <h4>Características:</h4>
-          <li>Rendimiento moderado</li>
-          <li>Buen equilibrio entre precio y desempeño</li>
-          <li>Mayor memoria y almacenamiento</li>
-          <li>Permiten multitarea</li>
-        </p>
-
+        <div style="margin-top:10px;">
+          <p>Equipos equilibrados para multitarea y aplicaciones exigentes.</p>
+          <h4 style="margin-top:10px; font-size:16px;">Características:</h4>
+          <ul>
+            <li>Rendimiento moderado</li>
+            <li>Buen equilibrio entre precio y desempeño</li>
+            <li>Mayor memoria y almacenamiento</li>
+            <li>Permiten multitarea</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="card">
-
+      <div class="card" style="cursor:default; background:white;">
         <h3>Gama Alta</h3>
-
-        <p>
-          Equipos potentes para edición, gaming y trabajo profesional.
-          <h4>Características:</h4>
-          <li>Alto rendimiento</li>
-          <li>Componentes avanzados</li>
-          <li>Gran capacidad de memoria y almacenamiento</li>
-          <li>Procesamiento rápido</li>
-          <li>Mayor costo</li>
-        </p>
-
+        <div style="margin-top:10px;">
+          <p>Equipos potentes para edición, gaming y trabajo profesional.</p>
+          <h4 style="margin-top:10px; font-size:16px;">Características:</h4>
+          <ul>
+            <li>Alto rendimiento</li>
+            <li>Componentes avanzados</li>
+            <li>Gran capacidad de memoria y almacenamiento</li>
+            <li>Procesamiento rápido</li>
+            <li>Mayor costo</li>
+          </ul>
+        </div>
       </div>
-
     </div>
-
   </section>
 
   <section id="cotizaciones">
-
     <h2>Cotizaciones</h2>
-
     <table>
-
-      <tr>
-        <th>Equipo</th>
-        <th>Procesador</th>
-        <th>RAM</th>
-        <th>Precio</th>
-      </tr>
-
-      <tr>
-        <td>Básico</td>
-        <td>Intel i3</td>
-        <td>8 GB</td>
-        <td>$8,000 MXN</td>
-      </tr>
-
-      <tr>
-        <td>Intermedio</td>
-        <td>Ryzen 5</td>
-        <td>16 GB</td>
-        <td>$15,000 MXN</td>
-      </tr>
-
-      <tr>
-        <td>Avanzado</td>
-        <td>Intel i9</td>
-        <td>32 GB</td>
-        <td>$30,000 MXN</td>
-      </tr>
-
+      <thead>
+        <tr>
+          <th>Equipo</th>
+          <th>Procesador</th>
+          <th>RAM</th>
+          <th>Precio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Básico</td>
+          <td>Intel i3</td>
+          <td>8 GB</td>
+          <td>$8,000 MXN</td>
+        </tr>
+        <tr>
+          <td>Intermedio</td>
+          <td>Ryzen 5</td>
+          <td>16 GB</td>
+          <td>$15,000 MXN</td>
+        </tr>
+        <tr>
+          <td>Avanzado</td>
+          <td>Intel i9</td>
+          <td>32 GB</td>
+          <td>$30,000 MXN</td>
+        </tr>
+      </tbody>
     </table>
-
   </section>
 
   <footer>
-
     <h3>Instituto Tecnológico de Saltillo</h3>
-
     <br>
-
-    <p>
-      Proyecto de Arquitectura de Computadoras
-    </p>
-
+    <p>Proyecto de Arquitectura de Computadoras</p>
     <br>
-
-    <p>
-      CIELO AMY TOVAR CERDA
-    </p>
-
+    <p>CIELO AMY TOVAR CERDA</p>
   </footer>
+
+
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+      document.body.style.overflow = 'hidden'; 
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+  </script>
 
 </body>
 </html>
